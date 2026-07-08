@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agro Forte: O Futuro Sustentável</title>
+    <style>
+        /* Configurações Globais e Reset */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth; /* Faz a rolagem para cima e para baixo ser suave */
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #faf8f5;
+            color: #2b2d42;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Menu de Navegação Fixo */
+        header {
+            background-color: #1b4332;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .nav-container {
+            display: table;
+            width: 100%;
+        }
+
+        .logo {
+            display: table-cell;
+            vertical-align: middle;
+            font-size: 22px;
+            font-weight: bold;
+            color: #faf8f5;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: #d4a373;
+        }
+
+        .nav-links {
+            display: table-cell;
+            vertical-align: middle;
+            text-align: right;
+        }
+
+        .nav-links a {
+            color: #faf8f5;
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: color 0.3s;
+            text-transform: uppercase;
+        }
+
+        .nav-links a:hover {
+            color: #d4a373;
+        }
+
+        /* Seção 1: Introdução (Hero) */
+        .hero {
+            background: linear-gradient(rgba(27, 67, 50, 0.88), rgba(27, 67, 50, 0.95));
+            color: #faf8f5;
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 18px;
+            max-width: 800px;
+            margin: 0 auto 40px auto;
+            color: #dddfd4;
+        }
+
+        /* Simulação de Imagem/Banner Visual */
+        .image-placeholder {
+            width: 100%;
+            max-width: 850px;
+            height: 350px;
+            margin: 0 auto;
+            background: #2d6a4f url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 24 24" fill="none" stroke="%23d4a373" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 3.5 1 8.5C19.3 15 16 20 11 20z"></path><path d="M19 2c-2.26 4.33-5.27 7.14-8 10"></path></svg>') center no-repeat;
+            background-size: 120px;
+            border-radius: 8px;
+            border: 3px solid #d4a373;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            position: relative;
+        }
+
+        .image-caption {
+            position: absolute;
+            bottom: 15px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            color: #faf8f5;
+            font-size: 14px;
+            background: rgba(0,0,0,0.5);
+            padding: 5px 0;
+        }
+
+        /* Estilização Geral de Seções */
+        section.content-section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 28px;
+            color: #1b4332;
+            margin-bottom: 40px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 70px;
+            height: 4px;
+            background-color: #d4a373;
+            margin: 10px auto 0 auto;
+            border-radius: 2px;
+        }
+
+        /* Seção 2: Problemas */
+        .bg-light {
+            background-color: #ffffff;
+        }
+
+        .problem-box {
+            background-color: #fff0f0;
+            border-left: 5px solid #e63946;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 4px;
+        }
+
+        .problem-box h3 {
+            color: #e63946;
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+
+        /* Seção 3: Como Resolver (Soluções) */
+        .bg-accent {
+            background-color: #f4f6f0;
+        }
+
+        .row {
+            display: table;
+            width: 100%;
+            table-layout: fixed;
+            border-collapse: separate;
+            border-spacing: 20px 0;
+        }
+
+        .col {
+            display: table-cell;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 6px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            vertical-align: top;
+            border-top: 4px solid #2d6a4f;
+        }
+
+        .col h3 {
+            color: #1b4332;
+            margin-bottom: 15px;
+            font-size: 19px;
+        }
+
+        /* Seção 4: Conclusão */
+        .conclusion-box {
+            max-width: 850px;
+            margin: 0 auto;
+            text-align: center;
+            background: #1b4332;
+            color: #faf8f5;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+        }
+
+        .conclusion-box p {
+            font-size: 18px;
+            margin-bottom: 25px;
+        }
+
+        /* Botão de Voltar ao Topo */
+        .top-link {
+            display: inline-block;
+            background-color: #d4a373;
+            color: #1b4332;
+            padding: 10px 20px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+
+        .top-link:hover {
+            background-color: #e9c46a;
+        }
+
+        /* Rodapé */
+        footer {
+            background-color: #112a20;
+            color: #dddfd4;
+            padding: 30px 0;
+            text-align: center;
+            font-size: 14px;
+            border-top: 4px solid #d4a373;
+        }
+
+        /* Responsividade para Celulares */
+        @media (max-width: 768px) {
+            .row, .col, .nav-container, .logo, .nav-links {
+                display: block !important;
+                width: 100% !important;
+                text-align: center !important;
+            }
+            .col {
+                margin-bottom: 20px;
+            }
+            .nav-links {
+                margin-top: 15px;
+            }
+            .nav-links a {
+                margin: 0 10px;
+                display: inline-block;
+            }
+            .image-placeholder {
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div class="nav-container">
+                <div class="logo">Agro<span>Forte</span></div>
+                <nav class="nav-links">
+                    <a href="#introducao">Introdução</a>
+                    <a href="#problemas">Problemas</a>
+                    <a href="#solucoes">Como Resolver</a>
+                    <a href="#conclusao">Conclusão</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <section id="introducao" class="hero">
+        <div class="container">
+            <h1>Agro Forte: O Futuro Sustentável</h1>
+            <p>Seja bem-vindo ao manifesto do novo campo. A introdução para o amanhã exige um equilíbrio real: impulsionar a potência produtiva das nossas terras agrícolas enquanto blindamos e regeneramos o meio ambiente com tecnologias limpas.</p>
+            
+            <div class="image-placeholder">
+                <div class="image-caption">Representação Visual: Tecnologia e Natureza integradas no Campo</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="problemas" class="content-section bg-light">
+        <div class="container">
+            <h2 class="section-title">Os Grandes Problemas Atuais</h2>
+            
+            <div class="problem-box">
+                <h3>1. Esgotamento e Degradação do Solo</h3>
+                <p>O cultivo intensivo sem descanso ou sem a correta reposição orgânica quebra os nutrientes naturais da terra, tornando solos produtivos em áreas inférteis a longo prazo.</p>
+            </div>
+
+            <div class="problem-box">
+                <h3>2. Desperdício Crítico de Água</h3>
+                <p>Sistemas antigos de irrigação sem monitoramento inteligente geram desperdícios massivos de recursos hídricos, secando nascentes e rebaixando lençóis freáticos.</p>
+            </div>
+
+            <div class="problem-box">
+                <h3>3. Dependência Excessiva de Químicos Pesados</h3>
+                <p>O uso desregulado de defensivos químicos tradicionais polui rios, elimina insetos polinizadores vitais (como as abelhas) e cria resistência em pragas.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="solucoes" class="content-section bg-accent">
+        <div class="container">
+            <h2 class="section-title">Como Resolver: Resposta Tecnológica</h2>
+            
+            <div class="row">
+                <div class="col">
+                    <h3>Rotação e Bioinsumos</h3>
+                    <p>Substituir defensivos agressivos por <strong>bioinsumos naturais</strong> e implementar a rotação de culturas (como o sistema Integração Lavoura-Pecuária-Floresta). Isso recupera a biologia nativa do solo sem perder faturamento.</p>
+                </div>
+                
+                <div class="col">
+                    <h3>Sensores e IoT no Campo</h3>
+                    <p>Instalar sensores de humidade conectados no solo e utilizar drones. Dessa forma, a água e a irrigação só são acionadas na quantidade exata de que a planta precisa, reduzindo o consumo hídrico a quase zero de desperdício.</p>
+                </div>
+
+                <div class="col">
+                    <h3>Preservação de Margens</h3>
+                    <p>Reflorestamento obrigatório e cercamento de áreas de APPs (Áreas de Preservação Permanente) ao redor de rios, garantindo que a fauna filtre os resíduos e proteja o fluxo da água.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="conclusao" class="content-section bg-light">
+        <div class="container">
+            <h2 class="section-title">Conclusão</h2>
+            <div class="conclusion-box">
+                <p>Garantir um "Agro Forte" não significa escolher entre a economia ou a natureza. A verdadeira conclusão é que o futuro do campo é substituível e renovável através da tecnologia limpa. O verdadeiro equilíbrio traz lucro ao produtor e vida longa ao planeta Terra.</p>
+                
+                <a href="#introducao" class="top-link">▲ Voltar ao Início</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Agro Forte Sustentável. Projeto Desenvolvido para Produção e Meio Ambiente.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
+
